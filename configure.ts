@@ -1,21 +1,33 @@
 import type ConfigureCommand from '@adonisjs/core/commands/configure';
 import { stubsRoot } from './stubs/main.js';
 
-export async function configure(command: ConfigureCommand): Promise<void> {
-  const { defaults, migrations, middlewares, models, teams, wildcard } = command.parsedFlags as {
-    defaults?: boolean;
-    migrations?: boolean;
-    middlewares?: boolean;
-    models?: boolean;
-    teams?: boolean;
-    wildcard?: boolean;
-  };
+function parseBooleanFlag(value: unknown): boolean | undefined {
+  if (typeof value === 'boolean') {
+    return value;
+  }
 
-  let shouldCreateMigrations = migrations;
-  let shouldInstallMiddlewares = middlewares;
-  let shouldCreateModels = models;
-  let shouldEnableTeams = teams;
-  let shouldEnableWildcard = wildcard;
+  if (typeof value === 'string') {
+    const normalized = value.trim().toLowerCase();
+    if (normalized === 'true' || normalized === '1') {
+      return true;
+    }
+    if (normalized === 'false' || normalized === '0') {
+      return false;
+    }
+  }
+
+  return undefined;
+}
+
+export async function configure(command: ConfigureCommand): Promise<void> {
+  const flags = command.parsedFlags;
+  const defaults = parseBooleanFlag(flags.defaults);
+
+  let shouldCreateMigrations = parseBooleanFlag(flags.migrations);
+  let shouldInstallMiddlewares = parseBooleanFlag(flags.middlewares);
+  let shouldCreateModels = parseBooleanFlag(flags.models);
+  let shouldEnableTeams = parseBooleanFlag(flags.teams);
+  let shouldEnableWildcard = parseBooleanFlag(flags.wildcard);
 
   const config = {
     defaultGuard: 'web',
