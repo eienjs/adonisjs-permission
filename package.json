@@ -142,6 +142,7 @@
     "npm": {
       "publish": true,
       "publishPackageManager": "pnpm",
+      "skipChecks": true,
       "publishArgs": [
         "--no-git-checks"
       ]
