@@ -74,7 +74,7 @@ export const HasRoles = <Model extends NormalizeConstructor<typeof BaseModel>>(
         await emitEvent(
           emitter,
           'permission:role_attached',
-          new RoleAttachedEvent(this as unknown as LucidRow, r, teamId),
+          new RoleAttachedEvent(this, r, teamId),
         );
       }
     }
@@ -152,7 +152,7 @@ export const HasRoles = <Model extends NormalizeConstructor<typeof BaseModel>>(
         await emitEvent(
           emitter,
           'permission:role_detached',
-          new RoleDetachedEvent(this as unknown as LucidRow, r, teamId),
+          new RoleDetachedEvent(this, r, teamId),
         );
       }
     }

@@ -79,7 +79,7 @@ export const HasPermissions = <Model extends NormalizeConstructor<typeof BaseMod
         await emitEvent(
           emitter,
           'permission:permission_attached',
-          new PermissionAttachedEvent(this as unknown as LucidRow, p, teamId),
+          new PermissionAttachedEvent(this, p, teamId),
         );
       }
     }
@@ -184,7 +184,7 @@ export const HasPermissions = <Model extends NormalizeConstructor<typeof BaseMod
         await emitEvent(
           emitter,
           'permission:permission_detached',
-          new PermissionDetachedEvent(this as unknown as LucidRow, p, teamId),
+          new PermissionDetachedEvent(this, p, teamId),
         );
       }
     }

@@ -140,6 +140,7 @@ export const HasAuthorizable = <Model extends NormalizeConstructor<typeof BaseMo
       }
 
       // 3. Permission via role
+      // eslint-disable-next-line unicorn/prefer-combined-guards
       if (await this.hasPermissionViaRole(permission)) {
         return true;
       }
