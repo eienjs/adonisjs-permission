@@ -18,7 +18,7 @@ export default class extends BaseSchema {
       // Team / Tenant foreign key (string supports integers, bigints, and UUIDs)
       table.string('{{ teamForeignKey }}').nullable()
       table.unique(['name', 'guard_name', '{{ teamForeignKey }}'])
-{{else}}
+{{#else}}
       table.unique(['name', 'guard_name'])
 {{/if}}
       table.timestamp('created_at').notNullable()

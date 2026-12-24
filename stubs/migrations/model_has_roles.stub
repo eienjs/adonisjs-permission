@@ -25,7 +25,7 @@ export default class extends BaseSchema {
       // Team / Tenant foreign key: string accommodates integer or UUID identifiers
       table.string('{{ teamForeignKey }}').nullable()
       table.index(['{{ rolePivotKey }}', '{{ modelMorphKey }}', '{{ modelMorphType }}', '{{ teamForeignKey }}'])
-{{else}}
+{{#else}}
       table.index(['{{ rolePivotKey }}', '{{ modelMorphKey }}', '{{ modelMorphType }}'])
 {{/if}}
     })
