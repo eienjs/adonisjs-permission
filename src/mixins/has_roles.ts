@@ -14,7 +14,12 @@ import type {
 } from '../types/main.js';
 import { manyToMany } from '@adonisjs/lucid/orm';
 import { emitEvent, RoleAttachedEvent, RoleDetachedEvent } from '../events.js';
-import { getPivotColumnNames, getPivotTableNames, ModelResolver } from '../model_resolver.js';
+import {
+  getMorphPivotColumns,
+  getPivotColumnNames,
+  getPivotTableNames,
+  ModelResolver,
+} from '../model_resolver.js';
 import { PermissionRegistrar } from '../registrar.js';
 import { getPermissionsTeamId } from '../team_manager.js';
 import { getModelId, resolveTargetNames } from '../utils/model_utils.js';
@@ -30,7 +35,7 @@ export const HasRoles = <Model extends NormalizeConstructor<typeof BaseModel>>(
       pivotTable: getPivotTableNames().modelHasRoles,
       pivotForeignKey: getPivotColumnNames().modelMorphKey,
       pivotRelatedForeignKey: getPivotColumnNames().rolePivotKey,
-      pivotColumns: [getPivotColumnNames().modelMorphType, getPivotColumnNames().teamForeignKey],
+      pivotColumns: getMorphPivotColumns(),
     })
     public declare roles: ManyToMany<LucidModel>;
 

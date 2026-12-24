@@ -40,6 +40,18 @@ export function getPivotColumnNames(): PermissionsColumnNames {
   }
 }
 
+export function getMorphPivotColumns(): string[] {
+  try {
+    const { config } = ModelResolver.getInstance();
+
+    return config.teams
+      ? [config.columnNames.modelMorphType, config.teamForeignKey]
+      : [config.columnNames.modelMorphType];
+  } catch {
+    return [DEFAULT_COLUMN_NAMES.modelMorphType];
+  }
+}
+
 export class ModelResolver {
   private static instance: ModelResolver | null = null;
 

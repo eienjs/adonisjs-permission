@@ -14,7 +14,12 @@ import type {
 } from '../types/main.js';
 import { manyToMany } from '@adonisjs/lucid/orm';
 import { emitEvent, PermissionAttachedEvent, PermissionDetachedEvent } from '../events.js';
-import { getPivotColumnNames, getPivotTableNames, ModelResolver } from '../model_resolver.js';
+import {
+  getMorphPivotColumns,
+  getPivotColumnNames,
+  getPivotTableNames,
+  ModelResolver,
+} from '../model_resolver.js';
 import { PermissionRegistrar } from '../registrar.js';
 import { getPermissionsTeamId } from '../team_manager.js';
 import { getModelId, toRecordKey } from '../utils/model_utils.js';
@@ -32,7 +37,7 @@ export const HasPermissions = <Model extends NormalizeConstructor<typeof BaseMod
       pivotTable: getPivotTableNames().modelHasPermissions,
       pivotForeignKey: getPivotColumnNames().modelMorphKey,
       pivotRelatedForeignKey: getPivotColumnNames().permissionPivotKey,
-      pivotColumns: [getPivotColumnNames().modelMorphType, getPivotColumnNames().teamForeignKey],
+      pivotColumns: getMorphPivotColumns(),
     })
     public declare permissions: ManyToMany<LucidModel>;
 

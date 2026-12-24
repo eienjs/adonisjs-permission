@@ -134,7 +134,9 @@ export const createTables = async (
     table.increments('id').primary();
     table.string('name').notNullable();
     table.string('guard_name').notNullable().defaultTo('web');
-    table.string('team_id').nullable();
+    if (options.teams) {
+      table.string('team_id').nullable();
+    }
     table.timestamps(true, true);
   });
 
@@ -155,14 +157,18 @@ export const createTables = async (
     table.integer('role_id').unsigned().references('id').inTable(rolesTable).onDelete('CASCADE');
     table.string('model_type').notNullable();
     table.integer('model_id').unsigned().notNullable();
-    table.string('team_id').nullable();
+    if (options.teams) {
+      table.string('team_id').nullable();
+    }
   });
 
   await db.connection().schema.createTableIfNotExists(modelPermissionsTable, (table) => {
     table.integer('permission_id').unsigned().references('id').inTable(permissionsTable).onDelete('CASCADE');
     table.string('model_type').notNullable();
     table.integer('model_id').unsigned().notNullable();
-    table.string('team_id').nullable();
+    if (options.teams) {
+      table.string('team_id').nullable();
+    }
   });
 };
 
