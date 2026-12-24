@@ -5,7 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 1.0.0
+## [1.0.1](https://github.com/eienjs/adonisjs-permission/compare/1.0.0...1.0.1)
+
+### Commits
+
+- chore: :construction: update dependencies and refactor mixin type casts and lint rules [`9be601f`](https://github.com/eienjs/adonisjs-permission/commit/9be601f26f5d000698ab9ce07819177d38a2ecaa)
+- test(configure): :white_check_mark: add integration tests for configure hook and stubs [`31e7504`](https://github.com/eienjs/adonisjs-permission/commit/31e75041e5046c6cb1bca11c4edf07cf3e935ce2)
+- docs: :memo: format markdown tables and clean up documentation files [`099528b`](https://github.com/eienjs/adonisjs-permission/commit/099528b0d5534ab04b401a955fc2dc20a46f21d6)
+- fix(mixins): :bug: include teamForeignKey in pivotColumns only when teams is enabled [`4249cf0`](https://github.com/eienjs/adonisjs-permission/commit/4249cf010b41379c35467ac2204e0dc96b7585c5)
+- fix(configure): :bug: parse string boolean flags passed to configure hook [`48592f5`](https://github.com/eienjs/adonisjs-permission/commit/48592f5f400a8f031f53cb464094863230991236)
+- docs: :memo: add changelog for version 1.0.0 [`92c7c97`](https://github.com/eienjs/adonisjs-permission/commit/92c7c979c5039fdd91f8416ec16974315b446055)
+- fix(stubs): :bug: use tempura {{#else}} syntax in migration stubs [`b3aa99b`](https://github.com/eienjs/adonisjs-permission/commit/b3aa99b35e9a75bf5e6bb97b4841c4ecf818d7e4)
+- docs: :memo: clarify flag usage with ace add and configure [`b5904ec`](https://github.com/eienjs/adonisjs-permission/commit/b5904ecb82a3e63261ea732bb7dd5e923e7875d4)
+- chore: :construction: skip pre-publish checks in package configuration [`8e58c9f`](https://github.com/eienjs/adonisjs-permission/commit/8e58c9f3fa82b9264c8183891d5b78de3c27dd3f)
+
+## 1.0.0 - 2026-11-02
 
 ### Commits
 
@@ -28,3 +42,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore: :construction: update target of package [`2fc9853`](https://github.com/eienjs/adonisjs-permission/commit/2fc98532c6045676e376bdbac1d533152cf9f443)
 - refactor: :recycle: update package exports and build configuration for tsdown [`90023bb`](https://github.com/eienjs/adonisjs-permission/commit/90023bbde1a482f94f16ddfb4247bf77d6786dca)
 - ci: :green_heart: add GitHub Actions workflows for build and documentation notification [`0857ddb`](https://github.com/eienjs/adonisjs-permission/commit/0857ddb060ce12eec382b17ff5009fa759530e55)
+- chore(release): :tada: v1.0.0 [`e2db39d`](https://github.com/eienjs/adonisjs-permission/commit/e2db39dd13bbfb4bd74351c67d82403e7a0314b9)
